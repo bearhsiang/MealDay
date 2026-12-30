@@ -60,24 +60,13 @@ struct CalorieGoalSettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text("Set your daily target")
-                            .font(.system(size: 25, weight: .bold, design: .rounded))
-                            .foregroundStyle(ink)
-                        Text("Choose a number or estimate maintenance calories from your profile.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.top, 8)
+                    Text("Set your daily target")
+                        .font(.system(size: 25, weight: .bold, design: .rounded))
+                        .foregroundStyle(ink)
+                        .padding(.top, 8)
 
-                    Picker("Goal method", selection: $mode) {
-                        ForEach(CalorieGoalMode.allCases) { option in
-                            Text(option.title).tag(option)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(5)
-                    .background(.white.opacity(0.82), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    SelectionTabs(selection: $mode, title: \.title)
+                        .accessibilityLabel("Goal method")
 
                     if mode == .manual {
                         manualGoalCard
@@ -85,14 +74,6 @@ struct CalorieGoalSettingsView: View {
                         profileCard
                         estimateCard
                     }
-
-                    Label(
-                        "Personal details stay on this device. Calorie estimates are approximate and intended for adults 19 and older.",
-                        systemImage: "lock.shield"
-                    )
-                    .font(.caption)
-                    .foregroundStyle(ink.opacity(0.66))
-                    .padding(.horizontal, 4)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -135,9 +116,6 @@ struct CalorieGoalSettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Text("Enter the daily calorie goal you want to track.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .padding(19)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -146,10 +124,9 @@ struct CalorieGoalSettingsView: View {
 
     private var profileCard: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("PERSONAL PROFILE")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .tracking(1.1)
-                .foregroundStyle(ink.opacity(0.58))
+            Text("Personal profile")
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(ink.opacity(0.75))
                 .padding(.bottom, 8)
 
             HStack(spacing: 12) {
@@ -174,14 +151,22 @@ struct CalorieGoalSettingsView: View {
                     .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundStyle(ink)
                 Spacer(minLength: 6)
-                Picker("Gender", selection: $formulaSex) {
-                    Text("Choose").tag(FormulaSex?.none)
+                Menu {
                     ForEach(FormulaSex.allCases) { option in
-                        Text(option.title).tag(Optional(option))
+                        Button {
+                            formulaSex = option
+                        } label: {
+                            if formulaSex == option {
+                                Label(option.title, systemImage: "checkmark")
+                            } else {
+                                Text(option.title)
+                            }
+                        }
                     }
+                } label: {
+                    SelectionPill(title: formulaSex?.title ?? "—")
                 }
-                .pickerStyle(.menu)
-                .tint(ink)
+                .accessibilityLabel("Gender")
             }
             .padding(.vertical, 8)
 
@@ -239,39 +224,21 @@ struct CalorieGoalSettingsView: View {
                             }
                         }
                     } label: {
-                        HStack(spacing: 5) {
-                            Text(activityLevel?.title ?? "Choose")
-                            Image(systemName: "chevron.down")
-                                .font(.system(size: 10, weight: .bold))
-                        }
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundStyle(ink)
-                        .padding(.horizontal, 11)
-                        .padding(.vertical, 8)
-                        .background(sage.opacity(0.5), in: Capsule())
+                        SelectionPill(title: activityLevel?.title ?? "Choose")
                     }
                     .accessibilityLabel("Activity level")
-                }
-
-                if let activityLevel {
-                    Text(activityLevel.description)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding(.leading, 46)
                 }
             }
             .padding(.vertical, 12)
         }
         .padding(18)
         .background(.white.opacity(0.88), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-    }
-
+            }
     private var estimateCard: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label("ESTIMATED MAINTENANCE", systemImage: "sparkles")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .tracking(0.8)
-                .foregroundStyle(ink.opacity(0.64))
+            Label("Estimated maintenance", systemImage: "sparkles")
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(ink.opacity(0.75))
 
             if let estimatedCalories {
                 HStack(alignment: .firstTextBaseline, spacing: 7) {
@@ -282,9 +249,6 @@ struct CalorieGoalSettingsView: View {
                         .foregroundStyle(ink.opacity(0.68))
                 }
                 .foregroundStyle(ink)
-                Text("Estimated intake to maintain your current weight.")
-                    .font(.caption)
-                    .foregroundStyle(ink.opacity(0.7))
             } else if let age = Int(ageText), age < 19 {
                 Text("Automatic estimates are available for adults 19+. Set a manual goal instead.")
                     .font(.subheadline)
@@ -298,8 +262,7 @@ struct CalorieGoalSettingsView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(19)
         .background(sage, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-    }
-
+                }
     private func detailIcon(_ symbol: String) -> some View {
         Image(systemName: symbol)
             .font(.system(size: 14, weight: .semibold))

@@ -45,14 +45,9 @@ struct AddMealView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(meal == nil ? "Make room for a good meal." : "Update your meal.")
-                            .font(.system(size: 25, weight: .bold, design: .rounded))
-                            .foregroundStyle(ink)
-                        Text("Log a meal with details. A photo is optional.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(meal == nil ? "Make room for a good meal." : "Update your meal.")
+                        .font(.system(size: 25, weight: .bold, design: .rounded))
+                        .foregroundStyle(ink)
                     .padding(.top, 8)
 
                     photoCard
@@ -78,14 +73,6 @@ struct AddMealView: View {
                     }
 
                     mealDetailsCard
-
-                    Label(
-                        "Photo calorie estimates are approximate. Check the portion and adjust before saving.",
-                        systemImage: "info.circle.fill"
-                    )
-                    .font(.caption)
-                    .foregroundStyle(ink.opacity(0.68))
-                    .padding(.horizontal, 4)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -180,13 +167,9 @@ struct AddMealView: View {
                             .foregroundStyle(ink)
                             .frame(width: 58, height: 58)
                             .background(.white.opacity(0.72), in: Circle())
-                        Text("Photo is optional")
+                        Text("Add a meal photo")
                             .font(.system(size: 17, weight: .semibold, design: .rounded))
                             .foregroundStyle(ink)
-                        Text("Your meal will use a category icon unless you add a photo")
-                            .font(.caption)
-                            .foregroundStyle(ink.opacity(0.68))
-                            .multilineTextAlignment(.center)
                     }
                     .frame(maxWidth: .infinity)
                     .frame(height: 192)
@@ -221,10 +204,9 @@ struct AddMealView: View {
 
     private var mealDetailsCard: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("MEAL DETAILS")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .tracking(1.1)
-                .foregroundStyle(ink.opacity(0.58))
+            Text("Meal details")
+                .font(.system(size: 16, weight: .semibold, design: .rounded))
+                .foregroundStyle(ink.opacity(0.75))
                 .padding(.bottom, 8)
 
             HStack(spacing: 12) {
@@ -258,16 +240,7 @@ struct AddMealView: View {
                         }
                     }
                 } label: {
-                    HStack(spacing: 6) {
-                        Text(category)
-                        Image(systemName: "chevron.down")
-                            .font(.system(size: 10, weight: .bold))
-                    }
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .foregroundStyle(ink)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 8)
-                    .background(sage.opacity(0.5), in: Capsule())
+                    SelectionPill(title: category)
                 }
                 .accessibilityLabel("Category, \(category)")
             }
@@ -288,7 +261,7 @@ struct AddMealView: View {
                     .frame(width: 76)
                     .accessibilityLabel("Calories")
                 Text("kcal")
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .foregroundStyle(.secondary)
             }
             .padding(.vertical, 13)

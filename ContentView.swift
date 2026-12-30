@@ -16,15 +16,9 @@ struct ContentView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     header
                     calorieCard
-                    HStack(alignment: .firstTextBaseline) {
-                        Text("Today’s meals")
-                            .font(.system(size: 24, weight: .semibold, design: .rounded))
-                            .foregroundStyle(ink)
-                        Spacer()
-                        Text("\(store.todaysMeals.count) logged")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text("Today’s meals")
+                        .font(.system(size: 24, weight: .semibold, design: .rounded))
+                        .foregroundStyle(ink)
                     if store.todaysMeals.isEmpty {
                         emptyState
                     } else {
@@ -39,10 +33,6 @@ struct ContentView: View {
                             }
                         }
                     }
-                    Text("Calorie values are estimates. Edit them to match your portion or recipe.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .padding(.top, 2)
                 }
                 .padding(20)
             }
@@ -99,7 +89,7 @@ struct ContentView: View {
         HStack(alignment: .top) {
             VStack(alignment: .leading, spacing: 5) {
                 Text(Date.now.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()).localizedUppercase)
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .tracking(1.2)
                     .foregroundStyle(.secondary)
                 Text("Your food day")
@@ -123,15 +113,9 @@ struct ContentView: View {
     private var calorieCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label("TODAY’S INTAKE", systemImage: "sparkle")
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
-                    .tracking(1)
-                    .foregroundStyle(ink.opacity(0.68))
-                Spacer()
-                Text("CALORIES")
-                    .font(.system(size: 10, weight: .bold, design: .rounded))
-                    .tracking(1)
-                    .foregroundStyle(ink.opacity(0.48))
+                Label("Today’s intake", systemImage: "sparkle")
+                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .foregroundStyle(ink.opacity(0.75))
             }
             HStack(alignment: .firstTextBaseline, spacing: 7) {
                 Text(store.todaysCalories.formatted())
@@ -141,9 +125,6 @@ struct ContentView: View {
                     .font(.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundStyle(ink.opacity(0.7))
             }
-            Text(store.todaysMeals.isEmpty ? "Start with your first meal" : "From the meals you’ve logged today")
-                .font(.subheadline)
-                .foregroundStyle(ink.opacity(0.7))
 
             if let target = store.calorieGoalSettings.dailyTargetKilocalories, target > 0 {
                 ProgressView(value: min(Double(store.todaysCalories) / Double(target), 1))
@@ -157,7 +138,7 @@ struct ContentView: View {
                     Text(remaining >= 0 ? "\(remaining.formatted()) left" : "\((-remaining).formatted()) over")
                         .fontWeight(.semibold)
                 }
-                .font(.caption)
+                .font(.subheadline)
                 .foregroundStyle(ink.opacity(0.74))
             } else {
                 Button { showingCalorieGoalSettings = true } label: {
@@ -186,9 +167,6 @@ struct ContentView: View {
             Text("Nothing logged yet")
                 .font(.system(size: 16, weight: .semibold, design: .rounded))
                 .foregroundStyle(ink)
-            Text("Log a meal by hand. Add a photo if you like.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 30)
@@ -229,17 +207,12 @@ private struct MealRow: View {
                     .foregroundStyle(ink)
                     .lineLimit(1)
                 Text("\(meal.category) · \(meal.date.formatted(date: .omitted, time: .shortened))")
-                    .font(.caption)
+                    .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
             Spacer(minLength: 4)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(meal.calories.formatted())
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
-                Text("kcal")
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(.secondary)
-            }
+            Text("\(meal.calories.formatted()) kcal")
+                .font(.system(size: 16, weight: .bold, design: .rounded))
             Menu {
                 Button("Edit meal", systemImage: "pencil", action: onEdit)
                 Button("Delete meal", systemImage: "trash", role: .destructive, action: onDelete)

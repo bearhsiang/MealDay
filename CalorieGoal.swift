@@ -8,8 +8,8 @@ enum CalorieGoalMode: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .manual: "Set manually"
-        case .estimatedMaintenance: "Estimate from profile"
+        case .manual: "Manual"
+        case .estimatedMaintenance: "Estimate"
         }
     }
 }
