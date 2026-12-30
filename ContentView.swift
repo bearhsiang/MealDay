@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var store: MealStore
     @State private var showingAdd = false
+    @State private var showingCalorieGoalSettings = false
     @State private var editingMeal: Meal?
     @State private var mealToDelete: Meal?
 
@@ -64,6 +65,10 @@ struct ContentView: View {
             .sheet(isPresented: $showingAdd) {
                 AddMealView().environmentObject(store)
             }
+            .sheet(isPresented: $showingCalorieGoalSettings) {
+                CalorieGoalSettingsView(settings: store.calorieGoalSettings)
+                    .environmentObject(store)
+            }
             .sheet(item: $editingMeal) { meal in
                 AddMealView(meal: meal).environmentObject(store)
             }
@@ -102,12 +107,15 @@ struct ContentView: View {
                     .foregroundStyle(ink)
             }
             Spacer()
-            Image(systemName: "leaf.fill")
-                .font(.system(size: 18, weight: .medium))
-                .foregroundStyle(ink)
-                .frame(width: 46, height: 46)
-                .background(.white.opacity(0.8), in: Circle())
-                .accessibilityHidden(true)
+            Button { showingCalorieGoalSettings = true } label: {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(ink)
+                    .frame(width: 46, height: 46)
+                    .background(.white.opacity(0.8), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Calorie goal settings")
         }
         .padding(.top, 12)
     }
@@ -136,6 +144,33 @@ struct ContentView: View {
             Text(store.todaysMeals.isEmpty ? "Start with your first meal" : "From the meals you’ve logged today")
                 .font(.subheadline)
                 .foregroundStyle(ink.opacity(0.7))
+
+            if let target = store.calorieGoalSettings.dailyTargetKilocalories, target > 0 {
+                ProgressView(value: min(Double(store.todaysCalories) / Double(target), 1))
+                    .tint(ink)
+                    .scaleEffect(x: 1, y: 1.4, anchor: .center)
+                    .padding(.top, 3)
+                HStack {
+                    Text("Daily goal · \(target.formatted()) kcal")
+                    Spacer()
+                    let remaining = target - store.todaysCalories
+                    Text(remaining >= 0 ? "\(remaining.formatted()) left" : "\((-remaining).formatted()) over")
+                        .fontWeight(.semibold)
+                }
+                .font(.caption)
+                .foregroundStyle(ink.opacity(0.74))
+            } else {
+                Button { showingCalorieGoalSettings = true } label: {
+                    Label("Set a daily goal", systemImage: "target")
+                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .foregroundStyle(ink)
+                        .padding(.horizontal, 13)
+                        .padding(.vertical, 9)
+                        .background(.white.opacity(0.65), in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 2)
+            }
         }
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)

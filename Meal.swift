@@ -12,12 +12,16 @@ struct Meal: Identifiable, Codable {
 @MainActor
 final class MealStore: ObservableObject {
     @Published private(set) var meals: [Meal] = []
+    @Published private(set) var calorieGoalSettings = CalorieGoalSettings()
     private let fileURL: URL
+    private let calorieGoalSettingsURL: URL
 
     init() {
         let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         fileURL = folder.appendingPathComponent("meals.json")
+        calorieGoalSettingsURL = folder.appendingPathComponent("calorie-goal-settings.json")
         load()
+        loadCalorieGoalSettings()
     }
 
     var todaysMeals: [Meal] {
@@ -55,6 +59,12 @@ final class MealStore: ObservableObject {
         save()
     }
 
+    func updateCalorieGoalSettings(_ settings: CalorieGoalSettings) {
+        calorieGoalSettings = settings
+        guard let data = try? JSONEncoder().encode(settings) else { return }
+        try? data.write(to: calorieGoalSettingsURL, options: .atomic)
+    }
+
     func photoURL(for meal: Meal) -> URL? {
         guard let filename = meal.photoFilename else { return nil }
         return fileURL.deletingLastPathComponent().appendingPathComponent(filename)
@@ -85,6 +95,12 @@ final class MealStore: ObservableObject {
         guard let data = try? Data(contentsOf: fileURL),
               let decoded = try? JSONDecoder().decode([Meal].self, from: data) else { return }
         meals = decoded
+    }
+
+    private func loadCalorieGoalSettings() {
+        guard let data = try? Data(contentsOf: calorieGoalSettingsURL),
+              let decoded = try? JSONDecoder().decode(CalorieGoalSettings.self, from: data) else { return }
+        calorieGoalSettings = decoded
     }
 
     private func save() {
