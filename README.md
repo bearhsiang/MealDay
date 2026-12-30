@@ -35,7 +35,7 @@ There is no automated test target yet.
 
 ## Calorie goals
 
-You can enter a daily target directly, or select the profile estimate and provide age, equation category, height, weight, and activity level. The automatic estimate uses Health Canada's adult Estimated Energy Requirement equations to estimate maintenance calories. It is available for ages 19 and older and is not a weight-loss or weight-gain prescription. All estimates are approximate and can be changed manually.
+You can enter a daily target directly, or select the profile estimate and provide age, gender, height, weight, and activity level. The automatic estimate uses Health Canada's adult Estimated Energy Requirement equations to estimate maintenance calories. It is available for ages 19 and older and is not a weight-loss or weight-gain prescription. All estimates are approximate and can be changed manually.
 
 ## Photo recognition
 

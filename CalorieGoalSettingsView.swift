@@ -170,11 +170,11 @@ struct CalorieGoalSettingsView: View {
 
             HStack(spacing: 12) {
                 detailIcon("person.crop.circle")
-                Text("Equation category")
+                Text("Gender")
                     .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundStyle(ink)
                 Spacer(minLength: 6)
-                Picker("Equation category", selection: $formulaSex) {
+                Picker("Gender", selection: $formulaSex) {
                     Text("Choose").tag(FormulaSex?.none)
                     ForEach(FormulaSex.allCases) { option in
                         Text(option.title).tag(Optional(option))

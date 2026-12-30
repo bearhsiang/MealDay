@@ -22,8 +22,8 @@ enum FormulaSex: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .female: "Female equation"
-        case .male: "Male equation"
+        case .female: "Female"
+        case .male: "Male"
         }
     }
 }

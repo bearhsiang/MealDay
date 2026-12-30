@@ -5,7 +5,7 @@ This log records user-visible features and the checks run for each development m
 ## 2026-12-31 — Personal calorie goals
 
 - Added manual daily calorie targets.
-- Added an adult maintenance-calorie estimate using age, equation category, height, weight, and activity level.
+- Added an adult maintenance-calorie estimate using age, gender, height, weight, and activity level.
 - Kept profile settings in local app storage and added intake progress to the home screen.
 - Build verification: iOS Simulator and generic iOS device builds passed.
 - Automated tests: none run; the project has no test target.

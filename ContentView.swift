@@ -186,7 +186,7 @@ struct ContentView: View {
             Text("Nothing logged yet")
                 .font(.system(size: 16, weight: .semibold, design: .rounded))
                 .foregroundStyle(ink)
-            Text("Add a photo or enter a meal by hand.")
+            Text("Log a meal by hand. Add a photo if you like.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

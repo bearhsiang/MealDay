@@ -49,7 +49,7 @@ struct AddMealView: View {
                         Text(meal == nil ? "Make room for a good meal." : "Update your meal.")
                             .font(.system(size: 25, weight: .bold, design: .rounded))
                             .foregroundStyle(ink)
-                        Text("Add a photo and a few details to your food day.")
+                        Text("Log a meal with details. A photo is optional.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -175,15 +175,15 @@ struct AddMealView: View {
                         }
                 } else {
                     VStack(spacing: 11) {
-                        Image(systemName: "camera.macro")
+                        Image(systemName: categoryIcon)
                             .font(.system(size: 27, weight: .medium))
                             .foregroundStyle(ink)
                             .frame(width: 58, height: 58)
                             .background(.white.opacity(0.72), in: Circle())
-                        Text("Add a meal photo")
+                        Text("Photo is optional")
                             .font(.system(size: 17, weight: .semibold, design: .rounded))
                             .foregroundStyle(ink)
-                        Text("Take a photo or choose one from your library")
+                        Text("Your meal will use a category icon unless you add a photo")
                             .font(.caption)
                             .foregroundStyle(ink.opacity(0.68))
                             .multilineTextAlignment(.center)
@@ -208,6 +208,15 @@ struct AddMealView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(currentPhotoImage == nil ? "Add a meal photo" : "Change meal photo")
         .accessibilityHint("Choose a photo from your library or take a new one")
+    }
+
+    private var categoryIcon: String {
+        switch category {
+        case "Breakfast": "sunrise.fill"
+        case "Lunch": "sun.max.fill"
+        case "Dinner": "moon.stars.fill"
+        default: "cup.and.saucer.fill"
+        }
     }
 
     private var mealDetailsCard: some View {
