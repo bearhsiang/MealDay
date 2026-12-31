@@ -7,29 +7,46 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000000000000000000063 /* CalorieGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000062 /* CalorieGoal.swift */; };
-		A10000000000000000000064 /* SelectionControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000065 /* SelectionControls.swift */; };
-		A10000000000000000000060 /* CalorieGoalSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000061 /* CalorieGoalSettingsView.swift */; };
-		1726AE6230E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel in Resources */ = {isa = PBXBuildFile; fileRef = 1726AE6130E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel */; };
 		1726AE6030E52FBA00095CF3 /* MealPhotoAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1726AE5F30E52FBA00095CF3 /* MealPhotoAnalyzer.swift */; };
+		1726AE6230E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel in Resources */ = {isa = PBXBuildFile; fileRef = 1726AE6130E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel */; };
 		A10000000000000000000030 /* MealDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000003 /* MealDayApp.swift */; };
 		A10000000000000000000031 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000004 /* ContentView.swift */; };
 		A10000000000000000000032 /* AddMealView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000005 /* AddMealView.swift */; };
 		A10000000000000000000033 /* Meal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000006 /* Meal.swift */; };
+		A10000000000000000000060 /* CalorieGoalSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000061 /* CalorieGoalSettingsView.swift */; };
+		A10000000000000000000063 /* CalorieGoal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000062 /* CalorieGoal.swift */; };
+		A10000000000000000000064 /* SelectionControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000065 /* SelectionControls.swift */; };
+		A10000000000000000000066 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000067 /* Assets.xcassets */; };
+		B20000000000000000000001 /* MealDayUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* MealDayUITests.swift */; };
+		B20000000000000000000005 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* XCTest.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B20000000000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000050 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000001;
+			remoteInfo = MealDay;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
-		A10000000000000000000062 /* CalorieGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieGoal.swift; sourceTree = "<group>"; };
-		A10000000000000000000065 /* SelectionControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionControls.swift; sourceTree = "<group>"; };
-		A10000000000000000000061 /* CalorieGoalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieGoalSettingsView.swift; sourceTree = "<group>"; };
-		1726AE6130E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2Int8LUT.mlmodel; sourceTree = "<group>"; };
 		1726AE5F30E52FBA00095CF3 /* MealPhotoAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPhotoAnalyzer.swift; sourceTree = "<group>"; };
+		1726AE6130E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2Int8LUT.mlmodel; sourceTree = "<group>"; };
 		A10000000000000000000002 /* MealDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MealDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A10000000000000000000003 /* MealDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealDayApp.swift; sourceTree = "<group>"; };
 		A10000000000000000000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10000000000000000000005 /* AddMealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMealView.swift; sourceTree = "<group>"; };
 		A10000000000000000000006 /* Meal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Meal.swift; sourceTree = "<group>"; };
 		A10000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000061 /* CalorieGoalSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieGoalSettingsView.swift; sourceTree = "<group>"; };
+		A10000000000000000000062 /* CalorieGoal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalorieGoal.swift; sourceTree = "<group>"; };
+		A10000000000000000000065 /* SelectionControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionControls.swift; sourceTree = "<group>"; };
+		A10000000000000000000067 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B20000000000000000000002 /* MealDayUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealDayUITests.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* MealDayUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MealDayUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000004 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -40,13 +57,30 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B2000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B20000000000000000000005 /* XCTest.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		172A900A30E678B6001367D1 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000004 /* XCTest.framework */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
 		A10000000000000000000008 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000002 /* MealDay.app */,
+				B20000000000000000000003 /* MealDayUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -63,9 +97,20 @@
 				A10000000000000000000061 /* CalorieGoalSettingsView.swift */,
 				A10000000000000000000062 /* CalorieGoal.swift */,
 				A10000000000000000000065 /* SelectionControls.swift */,
+				A10000000000000000000067 /* Assets.xcassets */,
+				B20000000000000000000008 /* MealDayUITests */,
 				1726AE6130E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel */,
 				A10000000000000000000008 /* Products */,
+				172A900A30E678B6001367D1 /* Recovered References */,
 			);
+			sourceTree = "<group>";
+		};
+		B20000000000000000000008 /* MealDayUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000002 /* MealDayUITests.swift */,
+			);
+			path = MealDayUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -87,6 +132,24 @@
 			productName = MealDay;
 			productReference = A10000000000000000000002 /* MealDay.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B2000000000000000000000C /* MealDayUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B2000000000000000000000D /* Build configuration list for PBXNativeTarget "MealDayUITests" */;
+			buildPhases = (
+				B20000000000000000000009 /* Sources */,
+				B2000000000000000000000A /* Frameworks */,
+				B2000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B20000000000000000000007 /* PBXTargetDependency */,
+			);
+			name = MealDayUITests;
+			productName = MealDayUITests;
+			productReference = B20000000000000000000003 /* MealDayUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -116,6 +179,7 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000001 /* MealDay */,
+				B2000000000000000000000C /* MealDayUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -126,6 +190,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				1726AE6230E52FBA00095CF3 /* MobileNetV2Int8LUT.mlmodel in Resources */,
+				A10000000000000000000066 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -147,14 +219,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B20000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B20000000000000000000001 /* MealDayUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B20000000000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000001 /* MealDay */;
+			targetProxy = B20000000000000000000006 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A10000000000000000000040 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9DS7VKVNQ;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -169,8 +259,10 @@
 		A10000000000000000000041 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9DS7VKVNQ;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -200,6 +292,36 @@
 			};
 			name = Release;
 		};
+		B2000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C9DS7VKVNQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seal.MealDayUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MealDay;
+			};
+			name = Debug;
+		};
+		B2000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = C9DS7VKVNQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.seal.MealDayUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = MealDay;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -217,6 +339,15 @@
 			buildConfigurations = (
 				A10000000000000000000042 /* Debug */,
 				A10000000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B2000000000000000000000D /* Build configuration list for PBXNativeTarget "MealDayUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2000000000000000000000E /* Debug */,
+				B2000000000000000000000F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

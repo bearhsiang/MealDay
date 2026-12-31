@@ -108,12 +108,13 @@ struct CalorieGoalSettingsView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 TextField("2000", text: $manualTargetText)
                     .font(.system(size: 34, weight: .bold, design: .rounded))
+                    .foregroundStyle(ink)
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.leading)
                     .accessibilityLabel("Daily calorie target")
                 Text("kcal / day")
                     .font(.system(size: 14, weight: .medium, design: .rounded))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink.opacity(0.72))
             }
 
         }
@@ -136,6 +137,7 @@ struct CalorieGoalSettingsView: View {
                     .foregroundStyle(ink)
                 Spacer()
                 TextField("Years", text: $ageText)
+                    .foregroundStyle(ink)
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 74)
@@ -150,23 +152,25 @@ struct CalorieGoalSettingsView: View {
                 Text("Gender")
                     .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundStyle(ink)
-                Spacer(minLength: 6)
-                Menu {
+                Spacer(minLength: 4)
+                HStack(spacing: 6) {
                     ForEach(FormulaSex.allCases) { option in
+                        let isSelected = formulaSex == option
                         Button {
-                            formulaSex = option
-                        } label: {
-                            if formulaSex == option {
-                                Label(option.title, systemImage: "checkmark")
-                            } else {
-                                Text(option.title)
+                            withAnimation(.snappy(duration: 0.2)) {
+                                formulaSex = option
                             }
+                        } label: {
+                            Text(option.title)
+                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .foregroundStyle(ink)
+                                .frame(minWidth: 54, minHeight: 36)
+                                .background(isSelected ? sage : paper, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
-                } label: {
-                    SelectionPill(title: formulaSex?.title ?? "—")
                 }
-                .accessibilityLabel("Gender")
             }
             .padding(.vertical, 8)
 
@@ -179,6 +183,7 @@ struct CalorieGoalSettingsView: View {
                     .foregroundStyle(ink)
                 Spacer()
                 TextField("cm", text: $heightText)
+                    .foregroundStyle(ink)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 74)
@@ -195,6 +200,7 @@ struct CalorieGoalSettingsView: View {
                     .foregroundStyle(ink)
                 Spacer()
                 TextField("kg", text: $weightText)
+                    .foregroundStyle(ink)
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 74)
@@ -204,29 +210,35 @@ struct CalorieGoalSettingsView: View {
 
             Divider().overlay(ink.opacity(0.06))
 
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 10) {
                 HStack(spacing: 12) {
                     detailIcon("figure.walk")
                     Text("Activity")
                         .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundStyle(ink)
-                    Spacer()
-                    Menu {
-                        ForEach(ActivityLevel.allCases) { option in
-                            Button {
+                }
+
+                HStack(spacing: 6) {
+                    ForEach(ActivityLevel.allCases) { option in
+                        let isSelected = activityLevel == option
+                        Button {
+                            withAnimation(.snappy(duration: 0.2)) {
                                 activityLevel = option
-                            } label: {
-                                if activityLevel == option {
-                                    Label(option.title, systemImage: "checkmark")
-                                } else {
-                                    Text(option.title)
-                                }
                             }
+                        } label: {
+                            Text(option.title)
+                                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                .foregroundStyle(ink)
+                                .multilineTextAlignment(.center)
+                                .lineLimit(2)
+                                .minimumScaleFactor(0.85)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                                .padding(.horizontal, 3)
+                                .background(isSelected ? sage : paper, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
                         }
-                    } label: {
-                        SelectionPill(title: activityLevel?.title ?? "Choose")
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
-                    .accessibilityLabel("Activity level")
                 }
             }
             .padding(.vertical, 12)

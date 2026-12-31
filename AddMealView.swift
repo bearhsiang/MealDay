@@ -213,6 +213,7 @@ struct AddMealView: View {
                 detailIcon("fork.knife")
                 TextField("What did you eat?", text: $name)
                     .font(.system(size: 16, weight: .medium, design: .rounded))
+                    .foregroundStyle(ink)
                     .textInputAutocapitalization(.sentences)
                     .autocorrectionDisabled(false)
                     .accessibilityLabel("Meal name")
@@ -256,13 +257,14 @@ struct AddMealView: View {
                 Spacer()
                 TextField("450", text: $calories)
                     .font(.system(size: 17, weight: .semibold, design: .rounded))
+                    .foregroundStyle(ink)
                     .keyboardType(.numberPad)
                     .multilineTextAlignment(.trailing)
                     .frame(width: 76)
                     .accessibilityLabel("Calories")
                 Text("kcal")
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink.opacity(0.72))
             }
             .padding(.vertical, 13)
         }

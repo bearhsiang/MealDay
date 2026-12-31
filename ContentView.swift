@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct ContentView: View {
     @EnvironmentObject private var store: MealStore
@@ -12,13 +13,19 @@ struct ContentView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 20) {
                     header
                     calorieCard
                     Text("Today’s meals")
                         .font(.system(size: 24, weight: .semibold, design: .rounded))
                         .foregroundStyle(ink)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 20)
+                .padding(.bottom, 12)
+
+                ScrollView {
                     if store.todaysMeals.isEmpty {
                         emptyState
                     } else {
@@ -34,23 +41,31 @@ struct ContentView: View {
                         }
                     }
                 }
-                .padding(20)
+                .scrollIndicators(.hidden)
+                .accessibilityIdentifier("meal-list")
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .background(paper.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom) {
-                Button { showingAdd = true } label: {
-                    Label("Add a meal", systemImage: "plus")
-                        .font(.system(size: 17, weight: .semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .foregroundStyle(.white)
-                        .background(ink, in: Capsule())
+                HStack {
+                    Spacer()
+                    Button { showingAdd = true } label: {
+                        Label("Add a meal", systemImage: "plus")
+                            .font(.system(size: 16, weight: .semibold, design: .rounded))
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 14)
+                            .foregroundStyle(.white)
+                            .background(ink, in: Capsule())
+                            .shadow(color: ink.opacity(0.22), radius: 14, x: 0, y: 6)
+                    }
+                    .buttonStyle(.plain)
+                    Spacer()
                 }
-                .padding(.horizontal, 20)
                 .padding(.top, 10)
                 .padding(.bottom, 8)
-                .background(.ultraThinMaterial)
             }
             .sheet(isPresented: $showingAdd) {
                 AddMealView().environmentObject(store)
@@ -91,7 +106,7 @@ struct ContentView: View {
                 Text(Date.now.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()).localizedUppercase)
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
                     .tracking(1.2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink.opacity(0.72))
                 Text("Your food day")
                     .font(.system(size: 32, weight: .bold, design: .rounded))
                     .foregroundStyle(ink)
@@ -121,6 +136,7 @@ struct ContentView: View {
                 Text(store.todaysCalories.formatted())
                     .font(.system(size: 48, weight: .bold, design: .rounded))
                     .foregroundStyle(ink)
+                    .accessibilityIdentifier("daily-calorie-total")
                 Text("kcal")
                     .font(.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundStyle(ink.opacity(0.7))
@@ -180,9 +196,78 @@ private struct MealRow: View {
     let onEdit: () -> Void
     let onDelete: () -> Void
 
+    @State private var horizontalOffset: CGFloat = 0
+    @State private var dragStartOffset: CGFloat?
+
     private let ink = Color(red: 0.13, green: 0.20, blue: 0.17)
+    private let actionsWidth: CGFloat = 112
+    private let firstActionOffset: CGFloat = 64
+
+    private var editRevealed: Bool {
+        horizontalOffset <= -28
+    }
+
+    private var deleteRevealed: Bool {
+        horizontalOffset <= -104
+    }
 
     var body: some View {
+        ZStack(alignment: .trailing) {
+            mealCard
+                .offset(x: horizontalOffset)
+                .overlay {
+                    HorizontalPanGesture(
+                        onChanged: { translation in
+                            if dragStartOffset == nil {
+                                dragStartOffset = horizontalOffset
+                            }
+                            horizontalOffset = min(0, max(-actionsWidth, (dragStartOffset ?? 0) + translation))
+                        },
+                        onEnded: {
+                            defer { dragStartOffset = nil }
+                            let restingOffset: CGFloat
+                            if horizontalOffset <= -(firstActionOffset + actionsWidth) / 2 {
+                                restingOffset = -actionsWidth
+                            } else if horizontalOffset <= -firstActionOffset / 2 {
+                                restingOffset = -firstActionOffset
+                            } else {
+                                restingOffset = 0
+                            }
+                            withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+                                horizontalOffset = restingOffset
+                            }
+                        }
+                    )
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
+                .accessibilityIdentifier("meal-card-\(meal.id.uuidString)")
+                .accessibilityAction(named: Text("Edit meal"), onEdit)
+                .accessibilityAction(named: Text("Delete meal"), onDelete)
+
+            HStack(spacing: 8) {
+                actionButton(
+                    title: "Delete",
+                    symbol: "trash",
+                    foreground: Color(red: 0.68, green: 0.24, blue: 0.20),
+                    background: Color(red: 0.97, green: 0.88, blue: 0.84),
+                    isRevealed: deleteRevealed,
+                    action: onDelete
+                )
+                actionButton(
+                    title: "Edit",
+                    symbol: "pencil",
+                    foreground: Color(red: 0.18, green: 0.43, blue: 0.34),
+                    background: Color(red: 0.87, green: 0.92, blue: 0.83),
+                    isRevealed: editRevealed,
+                    action: onEdit
+                )
+            }
+            .padding(.horizontal, 8)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var mealCard: some View {
         HStack(spacing: 13) {
             Group {
                 if let photoURL, let image = UIImage(contentsOfFile: photoURL.path) {
@@ -208,25 +293,51 @@ private struct MealRow: View {
                     .lineLimit(1)
                 Text("\(meal.category) · \(meal.date.formatted(date: .omitted, time: .shortened))")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(ink.opacity(0.72))
             }
             Spacer(minLength: 4)
             Text("\(meal.calories.formatted()) kcal")
                 .font(.system(size: 16, weight: .bold, design: .rounded))
-            Menu {
-                Button("Edit meal", systemImage: "pencil", action: onEdit)
-                Button("Delete meal", systemImage: "trash", role: .destructive, action: onDelete)
-            } label: {
-                Image(systemName: "ellipsis")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(ink.opacity(0.7))
-                    .frame(width: 32, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityLabel("Meal options for \(meal.name)")
+                .foregroundStyle(ink)
         }
         .padding(12)
         .background(.white.opacity(0.9), in: RoundedRectangle(cornerRadius: 21, style: .continuous))
+    }
+
+    private func actionButton(
+        title: String,
+        symbol: String,
+        foreground: Color,
+        background: Color,
+        isRevealed: Bool,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button {
+            closeActions()
+            action()
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 16, weight: .semibold))
+                .foregroundStyle(foreground)
+                .frame(width: 44, height: 44)
+                .background(background, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .opacity(isRevealed ? 1 : 0)
+                .scaleEffect(isRevealed ? 1 : 0.72)
+                .offset(x: isRevealed ? 0 : 8)
+                .animation(.spring(response: 0.3, dampingFraction: 0.68), value: isRevealed)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(title) \(meal.name)")
+        .accessibilityIdentifier("meal-action-\(title.lowercased())-\(meal.id.uuidString)")
+        .accessibilityHidden(!isRevealed)
+        .allowsHitTesting(isRevealed)
+    }
+
+    private func closeActions() {
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.86)) {
+            horizontalOffset = 0
+        }
     }
 
     private var icon: String {
@@ -235,6 +346,67 @@ private struct MealRow: View {
         case "Lunch": "sun.max.fill"
         case "Dinner": "moon.stars.fill"
         default: "cup.and.saucer.fill"
+        }
+    }
+}
+
+private struct HorizontalPanGesture: UIViewRepresentable {
+    let onChanged: (CGFloat) -> Void
+    let onEnded: () -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onChanged: onChanged, onEnded: onEnded)
+    }
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView(frame: .zero)
+        view.backgroundColor = .clear
+        view.isAccessibilityElement = false
+
+        let pan = UIPanGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handlePan(_:)))
+        pan.delegate = context.coordinator
+        pan.cancelsTouchesInView = false
+        pan.delaysTouchesBegan = false
+        view.addGestureRecognizer(pan)
+        return view
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {
+        context.coordinator.onChanged = onChanged
+        context.coordinator.onEnded = onEnded
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var onChanged: (CGFloat) -> Void
+        var onEnded: () -> Void
+
+        init(onChanged: @escaping (CGFloat) -> Void, onEnded: @escaping () -> Void) {
+            self.onChanged = onChanged
+            self.onEnded = onEnded
+        }
+
+        @objc func handlePan(_ recognizer: UIPanGestureRecognizer) {
+            switch recognizer.state {
+            case .changed:
+                onChanged(recognizer.translation(in: recognizer.view).x)
+            case .ended:
+                onEnded()
+            default:
+                break
+            }
+        }
+
+        func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+            let velocity = pan.velocity(in: pan.view)
+            return abs(velocity.x) > abs(velocity.y)
+        }
+
+        func gestureRecognizer(
+            _ gestureRecognizer: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+        ) -> Bool {
+            true
         }
     }
 }

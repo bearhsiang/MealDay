@@ -16,12 +16,20 @@ final class MealStore: ObservableObject {
     private let fileURL: URL
     private let calorieGoalSettingsURL: URL
 
-    init() {
+    init(uiTesting: Bool = false) {
         let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         fileURL = folder.appendingPathComponent("meals.json")
         calorieGoalSettingsURL = folder.appendingPathComponent("calorie-goal-settings.json")
-        load()
-        loadCalorieGoalSettings()
+        if uiTesting {
+            try? FileManager.default.removeItem(at: fileURL)
+            try? FileManager.default.removeItem(at: calorieGoalSettingsURL)
+            meals = Self.uiTestMeals
+            calorieGoalSettings = CalorieGoalSettings()
+            save()
+        } else {
+            load()
+            loadCalorieGoalSettings()
+        }
     }
 
     var todaysMeals: [Meal] {
@@ -106,5 +114,31 @@ final class MealStore: ObservableObject {
     private func save() {
         guard let data = try? JSONEncoder().encode(meals) else { return }
         try? data.write(to: fileURL, options: .atomic)
+    }
+
+    private static var uiTestMeals: [Meal] {
+        let entries: [(String, Int, String)] = [
+            ("Test Breakfast", 350, "Breakfast"),
+            ("Test Lunch", 600, "Lunch"),
+            ("Test Dinner", 700, "Dinner"),
+            ("Test Snack One", 150, "Snack"),
+            ("Test Drink", 50, "Drink"),
+            ("Test Breakfast Two", 280, "Breakfast"),
+            ("Test Lunch Two", 420, "Lunch"),
+            ("Test Dinner Two", 530, "Dinner"),
+            ("Test Snack Two", 180, "Snack"),
+            ("Test Drink Two", 70, "Drink")
+        ]
+
+        return entries.enumerated().map { index, entry in
+            Meal(
+                id: UUID(uuidString: String(format: "10000000-0000-0000-0000-%012d", index + 1))!,
+                name: entry.0,
+                calories: entry.1,
+                category: entry.2,
+                date: .now.addingTimeInterval(TimeInterval(-index * 60)),
+                photoFilename: nil
+            )
+        }
     }
 }
