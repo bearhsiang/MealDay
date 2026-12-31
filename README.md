@@ -2,6 +2,10 @@
 
 MealDay is a SwiftUI iOS app for keeping a lightweight daily meal and calorie log.
 
+<p align="center">
+  <img src="Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="MealDay app icon" width="180">
+</p>
+
 ## Features
 
 - Log meals by name, category, calories, and optional photo.
@@ -31,7 +35,7 @@ xcodebuild \
   build
 ```
 
-There is no automated test target yet.
+The shared `MealDay` scheme includes executable UI tests in `MealDayUITests/MealDayUITests.swift`. Run them with Xcode's Test action or `xcodebuild test` using an installed iOS Simulator destination.
 
 ## Calorie goals
 
